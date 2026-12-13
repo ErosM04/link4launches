@@ -35,7 +35,7 @@ dependencies:
   material_ui:
   bloc:
   xml: ^7.0.1
-
+  intl: ^0.20.3
 dev_dependencies:
   flutter_test:
     sdk: flutter

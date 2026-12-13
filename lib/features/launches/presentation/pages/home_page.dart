@@ -221,6 +221,7 @@ class _HomePageState extends State<HomePage> {
     }
 
     final launches = state.visibleLaunches;
+    final locale = Localizations.localeOf(context).toString();
     return RefreshIndicator(
       onRefresh: () async => context
           .read<LaunchesBloc>()
@@ -233,7 +234,7 @@ class _HomePageState extends State<HomePage> {
           return LaunchTile(
             onPressed: () => _goToLaunchInfo(launch),
             title: launch.name,
-            date: formatDate(launch.net),
+            date: formatDate(launch.net, locale: locale),
             status: SmallLaunchStatus(state: launch.status),
           );
         },

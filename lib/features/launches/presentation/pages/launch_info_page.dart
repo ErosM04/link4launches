@@ -21,21 +21,22 @@ class LaunchInfoPage extends StatelessWidget {
           ],
           body: ListView(
             padding: EdgeInsets.zero,
-            children: _buildDataBoxList(),
+            children: _buildDataBoxList(context),
           ),
         ),
       );
 
-  List<Widget> _buildDataBoxList() {
+  List<Widget> _buildDataBoxList(BuildContext context) {
     final rocket = launch.rocket;
+    final locale = Localizations.localeOf(context).toString();
 
     return [
       LaunchDataBox(
         imageLink: launch.imageUrl,
         title: launch.name,
         status: LaunchState(state: launch.status),
-        subTitle1: formatDate(launch.net),
-        subTitle2: formatTime(launch.net),
+        subTitle1: formatDate(launch.net, locale: locale),
+        subTitle2: formatTime(launch.net, locale: locale),
         text: launch.missionDescription,
         padMapLink: launch.padMapUrl,
       ),

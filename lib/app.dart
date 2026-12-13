@@ -24,6 +24,8 @@ class Link4Launches extends StatelessWidget {
             title: tr('app_name'),
             theme: l4lLightTheme,
             darkTheme: l4lDarkTheme,
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            supportedLocales: _appSupportedLocales(),
             home: const HomePage(),
             debugShowCheckedModeBanner: false,
           ),
@@ -56,4 +58,21 @@ class _StartupUpdateCheckState extends State<_StartupUpdateCheck> {
 
   @override
   Widget build(BuildContext context) => widget.child;
+}
+
+/// Device locales supported by the bundled material localizations, with
+/// English as a safe fallback.
+List<Locale> _appSupportedLocales() {
+  final candidates = <Locale>[
+    ...WidgetsBinding.instance.platformDispatcher.locales,
+    const Locale('en'),
+  ];
+  final supported = <Locale>[];
+  for (final locale in candidates) {
+    if (GlobalMaterialLocalizations.delegate.isSupported(locale) &&
+        !supported.contains(locale)) {
+      supported.add(locale);
+    }
+  }
+  return supported.isEmpty ? const [Locale('en')] : supported;
 }

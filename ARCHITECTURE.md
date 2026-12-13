@@ -100,13 +100,14 @@ Only files inside `lib/` are listed.
 
 ### Root
 
-- `lib/main.dart` - Entry point: initializes bindings, calls
-  `initDependencies()` and starts the app.
+- `lib/main.dart` - Entry point: initializes bindings and locale date symbols,
+  calls `initDependencies()` and starts the app.
 - `lib/init_dependencies.dart` - `get_it` service locator and dependency graph
   registration for core, launches and update. It also removes any update APK
   left in the app directory at startup.
-- `lib/app.dart` - `MaterialApp`, themes and the app-wide `MultiBlocProvider`
-  that resolves `LaunchesBloc` and `UpdateBloc` from the service locator.
+- `lib/app.dart` - `MaterialApp`, themes, global localization delegates and the
+  app-wide `MultiBlocProvider` that resolves `LaunchesBloc` and `UpdateBloc`
+  from the service locator.
 
 ### Core
 
@@ -122,8 +123,9 @@ Only files inside `lib/` are listed.
   `http.Client`; data sources do not call global HTTP functions.
 - `lib/core/storage/json_file_store.dart` - Reads/writes a named JSON file in the
   app documents directory.
-- `lib/core/presentation/date_formatters.dart` - Converts API ISO-8601
-  timestamps to the app's date (`24 / 08 / 2023`) and time (`06 : 47`) formats.
+- `lib/core/presentation/date_formatters.dart` - Parses API ISO-8601
+  timestamps, converts them from UTC to the device time zone, and formats them
+  with `intl` using the active locale (date order and 12/24-hour convention).
 - `lib/core/presentation/theme.dart` - Light and dark `ThemeData` definitions.
 - `lib/core/presentation/widgets/custom_snackbar.dart` - App snackbar with the
   rocket SVG icon.
@@ -311,31 +313,29 @@ All update text, like the rest of the app, comes from
    updated for every release; `pubspec.yaml` is not read.
 2. **Prerelease suffixes are ignored by `AppVersion`.** `1.2.3-beta` compares
    equal to `1.2.3`; the prerelease flag from GitHub still changes the dialog.
-2. **Update download is not verified.** No checksum or signature check is
+3. **Update download is not verified.** No checksum or signature check is
    performed before opening the APK.
-3. **GitHub API is unauthenticated.** The free 60 requests/hour limit applies and
+4. **GitHub API is unauthenticated.** The free 60 requests/hour limit applies and
    there is no conditional request/ETag caching.
-4. **Release notes are shown as raw text.** GitHub Markdown headings, links and
+5. **Release notes are shown as raw text.** GitHub Markdown headings, links and
    lists are not formatted.
-5. **Downloads cannot be cancelled or resumed.** The progress dialog is
+6. **Downloads cannot be cancelled or resumed.** The progress dialog is
    intentionally non-dismissible; closing the app leaves a partial file that is
    deleted at the next startup.
-6. **Installation is not covered by automated tests.** `open_filex` and the
+7. **Installation is not covered by automated tests.** `open_filex` and the
    Android install intent need real-device verification.
-7. **Pending APK cleanup is startup-only.** If the user cancels an install error
+8. **Pending APK cleanup is startup-only.** If the user cancels an install error
    the file is deleted, but a killed process leaves the file until next launch.
-8. **Single-language strings.** Everything is read from one XML file; there is
+9. **Single-language strings.** Everything is read from one XML file; there is
    no locale selection or fallback.
-9. **News page is static.** It shows bundled 2024 data, has no API/BLoC and no
-   error/loading states.
-10. **Detail data comes with the home load.** Rocket data is fetched during the
+10. **News page is static.** It shows bundled 2024 data, has no API/BLoC and no
+    error/loading states.
+11. **Detail data comes with the home load.** Rocket data is fetched during the
     initial batch, not when the detail page opens. If the request budget is
     exhausted, the detail page can be missing agency/rocket containers.
-11. **Cache has no schema version.** A change to `LaunchModel.toJson` can make old
+12. **Cache has no schema version.** A change to `LaunchModel.toJson` can make old
     `ll2data.json` / `ll2rockets.json` files unusable until they are rewritten.
     Corruption is caught (empty list/map), but there is no migration.
-12. **Dates are displayed in UTC.** Formatting uses string splitting instead of
-    `DateTime`/`intl`, so time zones and locale formats are not handled.
 13. **Status handling is a string switch.** New LL2 status abbreviations fall back
     to blue and `Undefined`.
 14. **No connectivity/offline indicator.** A failed request is reported with a
@@ -361,22 +361,20 @@ All update text, like the rest of the app, comes from
    `open_filex` flow on a physical device for each release.
 8. **Delete the APK after the install intent is launched** (and on app resume)
    instead of waiting for the next startup.
-9. **Add locale-aware resources** (e.g. `strings_it.xml`) or migrate the XML
-   loader to Flutter `gen_l10n` while keeping the same `tr()` API.
+9. **Add locale-aware string resources** (e.g. `strings_it.xml`) or migrate the
+   XML loader to Flutter `gen_l10n` while keeping the same `tr()` API.
 10. **Implement the news feature** with `SpaceflightNewsAPI` data source, model,
     repository, use case and `NewsBloc` (loading/loaded/error/refresh).
 11. **Fetch launch details on demand** in `LaunchInfoPage` through a
     `LaunchDetailsBloc`, with loading placeholders and a request-budget check.
 12. **Version the cache** (`{"schema": 1, "launches": [...], "rockets": {...}}`)
     and migrate or discard incompatible files.
-13. **Use `DateTime.parse`/`intl`** for date and time formatting, with the device
-    time zone and locale.
-14. **Centralize status metadata** (abbreviation, description, color) in one map
+13. **Centralize status metadata** (abbreviation, description, color) in one map
     and add a fallback style.
-15. **Add an offline/cached-data banner** driven by a repository result flag.
-16. **Continue after non-429 rocket failures**, collect warnings and still show
+14. **Add an offline/cached-data banner** driven by a repository result flag.
+15. **Continue after non-429 rocket failures**, collect warnings and still show
     the launches that could be built.
-17. **Add semantic labels and run an accessibility audit.**
+16. **Add semantic labels and run an accessibility audit.**
 
 ## Refactoring Notes
 
@@ -396,11 +394,14 @@ All update text, like the rest of the app, comes from
   offered only when the local version is lower than the remote one.
 - News images were already cached: `InteractiveImage` wraps
   `CachedNetworkImage`.
+- API timestamps are converted to the device time zone and formatted with
+  `intl` using the active locale; the duplicated news date parser was removed.
 - Minor compatibility fixes were required for the current toolchain: Flutter
   `CardThemeData`/`DialogThemeData` and the `material_ui` package imports.
 - Fixed while moving the widgets: the agency box displayed the administrator
   twice when no logo was available, and the rocket box used the agency
   description instead of the rocket description.
-- Tests live under `test/` and cover date formatting, string XML loading, model
-  mapping, request budget/cache reuse, launches BLoC transitions, `AppVersion`
-  ordering and the update check/download/install/retry/cancel state machine.
+- Tests live under `test/` and cover date/time parsing and localized formatting,
+  string XML loading, model mapping, request budget/cache reuse, launches BLoC
+  transitions, `AppVersion` ordering and the update
+  check/download/install/retry/cancel state machine.

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:link4launches/core/presentation/widgets/l4l_app_bar.dart';
+import 'package:link4launches/core/presentation/date_formatters.dart';
 import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
 import 'package:link4launches/features/news/data/temp_news_data.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -97,7 +98,10 @@ class _SpaceNewsPageState extends State<SpaceNewsPage> {
                 ),
                 const SizedBox(width: 5),
                 Text(
-                  getLaunchDate(item['published_at']),
+                  formatDate(
+                    item['published_at'],
+                    locale: Localizations.localeOf(context).toString(),
+                  ),
                   textAlign: TextAlign.left,
                   style: const TextStyle(fontSize: 11, color: Colors.grey),
                 ),
@@ -114,26 +118,4 @@ class _SpaceNewsPageState extends State<SpaceNewsPage> {
           ),
         ],
       ));
-
-  /// Formats a [String] containg the json date from ``'2023-08-24T06:47:59Z'`` to ``'24 / 08 / 2023'``.
-  String getLaunchDate(String timeStamp) => timeStamp
-      .split('T')[0]
-      .split('-')
-      .reversed
-      .toString()
-      .replaceAll('(', '')
-      .replaceAll(')', '')
-      .replaceAll(', ', ' / ')
-      .trim();
-
-  /// Formats a [String] containg the json date from ``'2023-08-24T06:47:59Z'`` to ``'06 : 47'``.
-  String getLaunchTime(String timeStamp) => timeStamp
-      .split('T')[1]
-      .split(':')
-      .sublist(0, 2)
-      .toString()
-      .replaceAll('[', '')
-      .replaceAll(']', '')
-      .replaceAll(', ', ' : ')
-      .trim();
 }

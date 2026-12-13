@@ -1,15 +1,28 @@
-/// Formats an ISO-8601 timestamp like `2023-08-24T06:47:59Z`
-/// into `24 / 08 / 2023`.
-String formatDate(String timestamp) {
-  final date = timestamp.split('T').first.split('-').reversed.join(' / ');
-  return date.trim();
+import 'package:intl/intl.dart';
+
+/// Parses an API timestamp and converts it to the device time zone.
+///
+/// Returns `null` when [timestamp] is not a valid ISO-8601 date.
+DateTime? parseApiTimestamp(String timestamp) {
+  return DateTime.tryParse(timestamp)?.toLocal();
 }
 
-/// Formats an ISO-8601 timestamp like `2023-08-24T06:47:59Z`
-/// into `06 : 47`.
-String formatTime(String timestamp) {
-  final parts = timestamp.split('T');
-  if (parts.length < 2) return '';
-  final time = parts[1].split(':').take(2).join(' : ');
-  return time.trim();
+/// Formats an API timestamp as a localized date.
+String formatDate(String timestamp, {required String locale}) {
+  final date = parseApiTimestamp(timestamp);
+  return date == null ? timestamp : formatLocalDate(date, locale);
 }
+
+/// Formats an API timestamp as a localized time.
+String formatTime(String timestamp, {required String locale}) {
+  final date = parseApiTimestamp(timestamp);
+  return date == null ? '' : formatLocalTime(date, locale);
+}
+
+/// Formats a local [date] using the date order of [locale].
+String formatLocalDate(DateTime date, String locale) =>
+    DateFormat.yMd(locale).format(date);
+
+/// Formats a local [date] using the 12/24-hour convention of [locale].
+String formatLocalTime(DateTime date, String locale) =>
+    DateFormat.jm(locale).format(date);
