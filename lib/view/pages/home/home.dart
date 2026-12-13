@@ -7,7 +7,7 @@ import 'package:link4launches/view/pages/components/launch%20state/status.dart';
 import 'package:link4launches/view/pages/components/launch%20state/small_status.dart';
 import 'package:link4launches/view/pages/home/launch_tile.dart';
 import 'package:link4launches/view/pages/launch/launch.dart';
-import 'package:link4launches/view/pages/appbar.dart';
+import 'package:link4launches/core/presentation/widgets/l4l_app_bar.dart';
 import 'package:link4launches/view/pages/news/news.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:link4launches/model/launches.dart';

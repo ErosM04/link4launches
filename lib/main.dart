@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:link4launches/view/pages/home/home.dart';
-import 'package:link4launches/view/theme.dart';
+import 'package:link4launches/core/presentation/theme.dart';
 
 void main() => runApp(const Link4Launches());
 

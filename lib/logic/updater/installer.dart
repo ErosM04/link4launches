@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:link4launches/logic/updater/updater.dart';
-import 'package:link4launches/view/pages/components/snackbar.dart';
+import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 import 'package:link4launches/view/updater/custom_dialog.dart';
 import 'package:link4launches/view/updater/dialog_builders/error_dialog_builder.dart';
 import 'package:link4launches/view/updater/dialog_contents/error_dialog_content.dart';
@@ -45,10 +45,10 @@ class Installer {
   /// If something goes wrong while opening the file a [CustomSnackBar] with an error message is shown.
   Future<void> _manuallySelectAndInstallUpdate() async {
     try {
-      FilePickerResult? pickResult = await FilePicker.platform.pickFiles();
+      List<PlatformFile>? pickResult = await FilePicker.pickFiles();
 
-      if (pickResult != null && pickResult.files.single.path != null) {
-        File file = File(pickResult.files.single.path!);
+      if (pickResult != null && pickResult.single.path != null) {
+        File file = File(pickResult.single.path!);
         var installResult = await OpenFilex.open(file.path);
         if (installResult.type != ResultType.done) {
           throw Exception();

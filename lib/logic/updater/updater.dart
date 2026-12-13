@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:link4launches/logic/updater/installer.dart';
-import 'package:link4launches/view/pages/components/snackbar.dart';
+import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 import 'package:flutter_file_downloader/flutter_file_downloader.dart';
 import 'package:link4launches/view/updater/custom_dialog.dart';
 import 'package:link4launches/view/updater/dialog_builders/prerelease_dialog_builder.dart';

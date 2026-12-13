@@ -3,8 +3,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:link4launches/view/pages/appbar.dart';
-import 'package:link4launches/view/pages/components/box_image.dart';
+import 'package:link4launches/core/presentation/widgets/l4l_app_bar.dart';
+import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
 import 'package:link4launches/view/pages/news/tempdata.dart';
 import 'package:url_launcher/url_launcher.dart';
 

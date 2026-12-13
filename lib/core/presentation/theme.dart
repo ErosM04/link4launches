@@ -17,7 +17,7 @@ ThemeData l4lDarkTheme = ThemeData(
     iconTheme: IconThemeData(color: Colors.white),
   ),
   scaffoldBackgroundColor: const Color.fromARGB(255, 30, 30, 30),
-  cardTheme: const CardTheme(color: Color.fromARGB(255, 57, 58, 59)),
+  cardTheme: const CardThemeData(color: Color.fromARGB(255, 57, 58, 59)),
   snackBarTheme: const SnackBarThemeData(
     backgroundColor: Colors.black,
     elevation: 0,
@@ -26,7 +26,7 @@ ThemeData l4lDarkTheme = ThemeData(
         borderRadius: BorderRadius.all(Radius.circular(18))),
     contentTextStyle: TextStyle(color: Colors.white),
   ),
-  dialogTheme: DialogTheme(
+  dialogTheme: DialogThemeData(
     backgroundColor: const Color.fromARGB(255, 57, 58, 59),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
   ),
@@ -65,7 +65,7 @@ ThemeData l4lLightTheme = ThemeData(
     iconTheme: IconThemeData(color: Colors.white),
   ),
   scaffoldBackgroundColor: const Color.fromRGBO(238, 238, 238, 1),
-  cardTheme: const CardTheme(color: Colors.white),
+  cardTheme: const CardThemeData(color: Colors.white),
   snackBarTheme: const SnackBarThemeData(
     backgroundColor: Color.fromARGB(255, 151, 151, 151),
     elevation: 0,
@@ -73,7 +73,7 @@ ThemeData l4lLightTheme = ThemeData(
     shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(18))),
   ),
-  dialogTheme: DialogTheme(
+  dialogTheme: DialogThemeData(
     backgroundColor: Colors.white,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
   ),

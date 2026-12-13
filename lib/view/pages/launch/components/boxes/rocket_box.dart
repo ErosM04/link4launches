@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/pages/components/box_image.dart';
+import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
 import 'package:link4launches/view/pages/launch/components/boxes/box.dart';
 import 'package:link4launches/view/pages/launch/components/detail.dart';
 

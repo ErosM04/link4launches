@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/pages/components/snackbar.dart';
+import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 import 'package:shimmer/shimmer.dart';
 
 /// A [Widget] that can be used while an image is laoding to display a shimmer effect. This shows a grey background with a light

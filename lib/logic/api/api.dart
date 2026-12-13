@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:link4launches/logic/api/backup.dart';
 import 'package:link4launches/logic/api/requester.dart';
 import 'package:link4launches/model/launches.dart';
-import 'package:link4launches/view/pages/components/snackbar.dart';
+import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 
 /// Class used to manage API requests to the Launch Library 2 API which also manages the backup json file used to store data regarding launches
 /// to overcome the api limitation. This class also provide smart reuse of data when performing the subrequestes for each launch in order to

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:link4launches/view/pages/components/box_image.dart';
+import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
 import 'package:link4launches/view/pages/launch/components/boxes/box.dart';
 
 /// Box Widget that creates an usable version of [DataBox] for the company/agency data.

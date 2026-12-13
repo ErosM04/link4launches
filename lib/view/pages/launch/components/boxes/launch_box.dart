@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:link4launches/view/pages/components/launch%20state/status.dart';
-import 'package:link4launches/view/pages/components/box_image.dart';
+import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
 import 'package:link4launches/view/pages/launch/components/boxes/box.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;
 

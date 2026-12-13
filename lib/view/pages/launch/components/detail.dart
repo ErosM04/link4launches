@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/pages/components/snackbar.dart';
+import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 
 /// Creates a small section containg details about a rocket condifuration.
 /// Uses 2 by 2 cofiguration like this:

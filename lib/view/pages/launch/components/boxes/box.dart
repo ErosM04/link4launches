@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/pages/components/box_image.dart';
+import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
 
 /// An abstract class that defines the base structure for a box widget which contains an image and differents types of textual information.
 /// All the null parameters won't be displayed.

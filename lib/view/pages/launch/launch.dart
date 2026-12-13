@@ -5,7 +5,7 @@ import 'package:link4launches/view/pages/launch/components/boxes/agency_box.dart
 import 'package:link4launches/view/pages/launch/components/boxes/box.dart';
 import 'package:link4launches/view/pages/launch/components/boxes/launch_box.dart';
 import 'package:link4launches/view/pages/launch/components/boxes/rocket_box.dart';
-import 'package:link4launches/view/pages/appbar.dart';
+import 'package:link4launches/core/presentation/widgets/l4l_app_bar.dart';
 
 /// Is the second page of the app, that depends on the launch it is releated to.
 /// This page is used to display different [DataBox] containg informations about the launch's agency/company an the rocket
