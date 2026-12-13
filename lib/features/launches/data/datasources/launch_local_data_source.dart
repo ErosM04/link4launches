@@ -28,8 +28,8 @@ class LaunchLocalDataSource {
     }
   }
 
-  Future<void> writeCachedLaunches(List<LaunchModel> launches) =>
-      _launchesFile.write(json.encode(launches.map((l) => l.toJson()).toList()));
+  Future<void> writeCachedLaunches(List<LaunchModel> launches) => _launchesFile
+      .write(json.encode(launches.map((l) => l.toJson()).toList()));
 
   Future<Map<String, Map<String, dynamic>>> readRocketCache() async {
     try {

@@ -17,5 +17,6 @@ class JsonFileStore {
 
   Future<String> read() async => (await _file()).readAsString();
 
-  Future<void> write(String content) async => (await _file()).writeAsString(content);
+  Future<void> write(String content) async =>
+      (await _file()).writeAsString(content);
 }

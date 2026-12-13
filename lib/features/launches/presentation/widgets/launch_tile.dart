@@ -27,38 +27,38 @@ class LaunchTile extends StatelessWidget {
   Widget build(BuildContext context) => GestureDetector(
         onTap: () => onPressed(),
         child: Card(
-                shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(18))),
-                margin: const EdgeInsets.fromLTRB(8.0, 7.0, 8.0, 7.0),
-                child: Row(
-                  children: [
-                    Expanded(
-                        child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 14, 0, 8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            title,
-                            textAlign: TextAlign.left,
-                            style: const TextStyle(fontSize: 17),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(
-                            date,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Theme.of(context).colorScheme.tertiary,
-                            ),
-                          ),
-                        ],
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(18))),
+            margin: const EdgeInsets.fromLTRB(8.0, 7.0, 8.0, 7.0),
+            child: Row(
+              children: [
+                Expanded(
+                    child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 14, 0, 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        textAlign: TextAlign.left,
+                        style: const TextStyle(fontSize: 17),
                       ),
-                    )),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(8, 8, 12, 8),
-                      child: status,
-                    )
-                  ],
+                      const SizedBox(height: 5),
+                      Text(
+                        date,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Theme.of(context).colorScheme.tertiary,
+                        ),
+                      ),
+                    ],
+                  ),
                 )),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 8, 12, 8),
+                  child: status,
+                )
+              ],
+            )),
       );
 }

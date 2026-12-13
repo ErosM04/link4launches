@@ -19,7 +19,9 @@ class LaunchesState {
 
   List<Launch> get visibleLaunches => showTbd
       ? launches
-      : launches.where((launch) => launch.status.toUpperCase() != 'TBD').toList();
+      : launches
+          .where((launch) => launch.status.toUpperCase() != 'TBD')
+          .toList();
 
   LaunchesState copyWith({
     LaunchesStatus? status,

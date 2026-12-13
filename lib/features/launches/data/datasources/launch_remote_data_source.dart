@@ -88,9 +88,8 @@ class LaunchRemoteDataSource {
         .replaceAll('"', '')
         .trim();
     final reason = response.reasonPhrase ?? '';
-    final detail = body.isNotEmpty
-        ? body
-        : (reason.isNotEmpty ? 'due to $reason' : '');
+    final detail =
+        body.isNotEmpty ? body : (reason.isNotEmpty ? 'due to $reason' : '');
     return 'Error ${response.statusCode} : $detail'.trim();
   }
 

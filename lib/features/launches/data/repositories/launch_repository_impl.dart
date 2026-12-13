@@ -32,7 +32,8 @@ class LaunchRepositoryImpl implements LaunchRepository {
 
     final rocketCache = await _local.readRocketCache();
     final models = <LaunchModel>[];
-    var remainingRequests = _maxRequests - 1; // the main request already used one
+    var remainingRequests =
+        _maxRequests - 1; // the main request already used one
 
     for (final rawLaunch in rawLaunches) {
       final launch = LaunchModel.fromJson(rawLaunch);
@@ -46,7 +47,8 @@ class LaunchRepositoryImpl implements LaunchRepository {
           remainingRequests--;
           rocketData = _withCountryCode(
             rocketData,
-            await _remote.getCountryCode(launch.rocket.manufacturer.countryCode),
+            await _remote
+                .getCountryCode(launch.rocket.manufacturer.countryCode),
           );
           rocketCache[rocketId] = rocketData;
         } on ApiException catch (error) {
