@@ -49,6 +49,9 @@ Dependency direction:
   `launch_local_data_source.dart`.
 - `data/models/launch_model.dart` maps the nested API JSON to the pure domain
   entities `Launch`, `Rocket` and `Agency`.
+- `init_dependencies.dart` is the composition root for the dependency graph:
+  it registers the HTTP client, JSON stores, data sources, repository, use case
+  and `LaunchesBloc` as `get_it` lazy singletons.
 
 The runtime data flow is:
 
@@ -83,10 +86,12 @@ Only files inside `lib/` are listed.
 
 ### Root
 
-- `lib/main.dart` - Composition root: builds the HTTP client, local/remote data
-  sources and repository, then starts the app.
+- `lib/main.dart` - Entry point: initializes bindings, calls
+  `initDependencies()` and starts the app.
+- `lib/init_dependencies.dart` - `get_it` service locator and dependency graph
+  registration for the core and launches feature.
 - `lib/app.dart` - `MaterialApp`, themes and the app-wide `BlocProvider` that
-  creates `LaunchesBloc` and triggers the first load.
+  resolves `LaunchesBloc` from the service locator and triggers the first load.
 
 ### Core
 

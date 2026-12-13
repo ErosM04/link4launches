@@ -33,6 +33,7 @@ dependencies:
   dio:
   path_provider:
   flutter_file_downloader: ^2.1.1
+  get_it: ^9.3.0
 
 dev_dependencies:
   flutter_test:
