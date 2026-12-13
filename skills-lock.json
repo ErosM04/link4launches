@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "flutter-bloc-architecture": {
+      "commit": "db67ce789a4e30eaaaef89ed377af8785716508b",
+      "computedHash": "a40c5b75f53078039fd085d887f32bc000be3a12c57deb2b3515a99640eb6e4d",
+      "skillPath": "skills/flutter-bloc-architecture/SKILL.md",
+      "source": "plasenca-d/flutter-bloc-skills",
+      "sourceType": "github"
+    },
+    "flutter-bloc-bloc": {
+      "commit": "db67ce789a4e30eaaaef89ed377af8785716508b",
+      "computedHash": "d0c4e9a0c794c2fd4621d16a6a0a8850493bcddd46f377d9df1288176e2ac426",
+      "skillPath": "skills/flutter-bloc-bloc/SKILL.md",
+      "source": "plasenca-d/flutter-bloc-skills",
+      "sourceType": "github"
+    },
+    "flutter-bloc-cubit": {
+      "commit": "db67ce789a4e30eaaaef89ed377af8785716508b",
+      "computedHash": "6bd4194b50d9830640c9317bf0d24adae6b5ceeba6463f3e1f642dc4771a0c40",
+      "skillPath": "skills/flutter-bloc-cubit/SKILL.md",
+      "source": "plasenca-d/flutter-bloc-skills",
+      "sourceType": "github"
+    },
+    "flutter-bloc-feature": {
+      "commit": "db67ce789a4e30eaaaef89ed377af8785716508b",
+      "computedHash": "1e060812eb221142c0377e6011c74580481d7995181ebe8f3d41eace16a543b5",
+      "skillPath": "skills/flutter-bloc-feature/SKILL.md",
+      "source": "plasenca-d/flutter-bloc-skills",
+      "sourceType": "github"
+    },
+    "flutter-bloc-performance": {
+      "commit": "db67ce789a4e30eaaaef89ed377af8785716508b",
+      "computedHash": "1a96f418164240b616bf9b7f21015747822272f266cdabc756abcd3e769d9a45",
+      "skillPath": "skills/flutter-bloc-performance/SKILL.md",
+      "source": "plasenca-d/flutter-bloc-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
