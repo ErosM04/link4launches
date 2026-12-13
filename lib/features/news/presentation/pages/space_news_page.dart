@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:link4launches/core/presentation/widgets/l4l_app_bar.dart';
 import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
-import 'package:link4launches/view/pages/news/tempdata.dart';
+import 'package:link4launches/features/news/data/temp_news_data.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SpaceNewsPage extends StatefulWidget {
