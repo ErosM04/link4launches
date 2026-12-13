@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/pages/home/home.dart';
-import 'package:link4launches/core/presentation/theme.dart';
+import 'package:link4launches/app.dart';
+import 'package:link4launches/core/network/http_client.dart';
+import 'package:link4launches/core/storage/json_file_store.dart';
+import 'package:link4launches/features/launches/data/datasources/launch_local_data_source.dart';
+import 'package:link4launches/features/launches/data/datasources/launch_remote_data_source.dart';
+import 'package:link4launches/features/launches/data/repositories/launch_repository_impl.dart';
 
-void main() => runApp(const Link4Launches());
+void main() {
+  final repository = LaunchRepositoryImpl(
+    LaunchRemoteDataSource(HttpClient()),
+    const LaunchLocalDataSource(
+      JsonFileStore('ll2data.json'),
+      JsonFileStore('ll2rockets.json'),
+    ),
+  );
 
-/// This mobile app📱 can be used to obtain information about upcoming rocket launches🚀 or latest launches
-/// performed by many different companies and agencies like **SpaceX**, **Rocket Lab**, **NASA**, **ESA**...
-class Link4Launches extends StatelessWidget {
-  const Link4Launches({super.key});
-
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-        title: 'Link4Launches',
-        theme: l4lLightTheme,
-        darkTheme: l4lDarkTheme,
-        home: const L4LHomePage(title: 'Link4Launches'),
-        debugShowCheckedModeBanner: false,
-      );
+  runApp(Link4Launches(launchRepository: repository));
 }

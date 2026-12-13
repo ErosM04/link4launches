@@ -45,9 +45,9 @@ class Installer {
   /// If something goes wrong while opening the file a [CustomSnackBar] with an error message is shown.
   Future<void> _manuallySelectAndInstallUpdate() async {
     try {
-      List<PlatformFile>? pickResult = await FilePicker.pickFiles();
+      final pickResult = await FilePicker.pickFiles();
 
-      if (pickResult != null && pickResult.single.path != null) {
+      if (pickResult.isNotEmpty && pickResult.single.path != null) {
         File file = File(pickResult.single.path!);
         var installResult = await OpenFilex.open(file.path);
         if (installResult.type != ResultType.done) {

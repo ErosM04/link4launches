@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
-import 'package:link4launches/view/pages/launch/components/boxes/box.dart';
-import 'package:link4launches/view/pages/launch/components/detail.dart';
+import 'package:link4launches/features/launches/presentation/widgets/data_box.dart';
+import 'package:link4launches/features/launches/presentation/widgets/detail_section.dart';
 
 /// Box Widget that creates an usable version of [DataBox] for the rocket configuration data.
 /// To create the detailed secontion uses [DetailSection].

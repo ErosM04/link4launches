@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/pages/components/launch%20state/status.dart';
+import 'package:link4launches/features/launches/presentation/widgets/launch_status.dart';
 import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
-import 'package:link4launches/view/pages/launch/components/boxes/box.dart';
+import 'package:link4launches/features/launches/presentation/widgets/data_box.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;
 
 /// Box Widget that creates an usable version of [DataBox] for the launch data.

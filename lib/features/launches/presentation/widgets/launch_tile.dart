@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/pages/components/launch%20state/small_status.dart';
+import 'package:link4launches/features/launches/presentation/widgets/small_launch_status.dart';
 
 /// [StatelessWidget] used to create the tile of a single launch in the home page.
 class LaunchTile extends StatelessWidget {
   /// The function to execute when the tile is pressed.
   final Function onPressed;
-
-  /// The condition that allows the tile to be hidden when the ``TBD`` button is pressed.
-  final bool condition;
 
   /// The title of the tile.
   final String title;
@@ -21,7 +18,6 @@ class LaunchTile extends StatelessWidget {
   const LaunchTile({
     super.key,
     required this.onPressed,
-    required this.condition,
     required this.title,
     required this.date,
     required this.status,
@@ -30,9 +26,7 @@ class LaunchTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GestureDetector(
         onTap: () => onPressed(),
-        child: (condition)
-            ? Container()
-            : Card(
+        child: Card(
                 shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(18))),
                 margin: const EdgeInsets.fromLTRB(8.0, 7.0, 8.0, 7.0),

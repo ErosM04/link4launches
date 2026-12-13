@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
-import 'package:link4launches/view/pages/launch/components/boxes/box.dart';
+import 'package:link4launches/features/launches/presentation/widgets/data_box.dart';
 
 /// Box Widget that creates an usable version of [DataBox] for the company/agency data.
 class AgencyDataBox extends DataBox {
@@ -26,7 +26,7 @@ class AgencyDataBox extends DataBox {
         if (isSafe(subTitle1) && isSafe(imageLink))
           _buildTextWithCountryFlag(text: subTitle1!, imageLink: imageLink!)
         else if (isSafe(subTitle1))
-          buildTextItem(subTitle2!, fontSize: 21),
+          buildTextItem(subTitle1!, fontSize: 21),
         if (isSafe(subTitle2)) buildTextItem(subTitle2!, fontSize: 21),
         if (isSafe(text)) buildTextItem(text!, fontSize: 16),
       ];
