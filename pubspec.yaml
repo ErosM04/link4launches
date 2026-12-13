@@ -16,11 +16,9 @@ dependencies:
     sdk: flutter
   cupertino_icons:
   loading_animation_widget:
-  path_provider:
   shimmer:
   cached_network_image:
   flutter_native_splash:
-  flutter_file_downloader:
   flutter_svg:
   permission_handler:
   http:
@@ -28,9 +26,12 @@ dependencies:
   flutter_launcher_icons:
   flutter_animate:
   change_app_package_name:
+  font_awesome_flutter:
   open_filex:
   file_picker:
-  font_awesome_flutter:
+  flutter_bloc:
+  dio:
+  path_provider:
 
 dev_dependencies:
   flutter_test:
