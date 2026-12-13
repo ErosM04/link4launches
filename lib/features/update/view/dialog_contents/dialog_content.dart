@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/updater/custom_dialog.dart';
+import 'package:link4launches/features/update/view/custom_dialog.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Creates a [Column] containing differents widgets. Those widgets will be the content displayed inside the ``[CustomDialog]``.

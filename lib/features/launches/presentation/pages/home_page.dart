@@ -10,8 +10,8 @@ import 'package:link4launches/features/launches/presentation/bloc/launches_bloc.
 import 'package:link4launches/features/launches/presentation/pages/launch_info_page.dart';
 import 'package:link4launches/features/launches/presentation/widgets/launch_tile.dart';
 import 'package:link4launches/features/launches/presentation/widgets/small_launch_status.dart';
-import 'package:link4launches/logic/updater/updater.dart';
-import 'package:link4launches/view/pages/news/news.dart';
+import 'package:link4launches/features/update/logic/updater.dart';
+import 'package:link4launches/features/news/presentation/pages/space_news_page.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 /// Home page: list of upcoming launches, refresh, TBD filter and news link.

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/updater/custom_dialog.dart';
-import 'package:link4launches/view/updater/dialog_builders/dialog_builder.dart';
-import 'package:link4launches/view/updater/dialog_contents/error_dialog_content.dart';
+import 'package:link4launches/features/update/view/custom_dialog.dart';
+import 'package:link4launches/features/update/view/dialog_builders/dialog_builder.dart';
+import 'package:link4launches/features/update/view/dialog_contents/error_dialog_content.dart';
 
 /// Extends ``[DialogBuilder]`` in order to create a [CustomDialog] suitable to infrom the user that something went
 /// wrong while trying to install the downloaded updated ``.apk`` file.

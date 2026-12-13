@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/updater/custom_dialog.dart';
-import 'package:link4launches/view/updater/dialog_builders/dialog_builder.dart';
-import 'package:link4launches/view/updater/dialog_contents/prerelease_dialog_content.dart';
+import 'package:link4launches/features/update/view/custom_dialog.dart';
+import 'package:link4launches/features/update/view/dialog_builders/dialog_builder.dart';
+import 'package:link4launches/features/update/view/dialog_contents/prerelease_dialog_content.dart';
 
 /// Extends ``[DialogBuilder]`` in order to create a [CustomDialog] suitable to infrom the user that the app can be
 /// updated to a ``prerelease`` version. Despite giving access to the latest changes the prerelease version also could

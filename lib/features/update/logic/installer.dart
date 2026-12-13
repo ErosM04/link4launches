@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:link4launches/logic/updater/updater.dart';
+import 'package:link4launches/features/update/logic/updater.dart';
 import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
-import 'package:link4launches/view/updater/custom_dialog.dart';
-import 'package:link4launches/view/updater/dialog_builders/error_dialog_builder.dart';
-import 'package:link4launches/view/updater/dialog_contents/error_dialog_content.dart';
+import 'package:link4launches/features/update/view/custom_dialog.dart';
+import 'package:link4launches/features/update/view/dialog_builders/error_dialog_builder.dart';
+import 'package:link4launches/features/update/view/dialog_contents/error_dialog_content.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:file_picker/file_picker.dart';
 

@@ -2,14 +2,14 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:link4launches/logic/updater/installer.dart';
+import 'package:link4launches/features/update/logic/installer.dart';
 import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 import 'package:flutter_file_downloader/flutter_file_downloader.dart';
-import 'package:link4launches/view/updater/custom_dialog.dart';
-import 'package:link4launches/view/updater/dialog_builders/prerelease_dialog_builder.dart';
-import 'package:link4launches/view/updater/dialog_builders/update_dialog_builder.dart';
-import 'package:link4launches/view/updater/dialog_contents/prerelease_dialog_content.dart';
-import 'package:link4launches/view/updater/dialog_contents/update_dialog_content.dart';
+import 'package:link4launches/features/update/view/custom_dialog.dart';
+import 'package:link4launches/features/update/view/dialog_builders/prerelease_dialog_builder.dart';
+import 'package:link4launches/features/update/view/dialog_builders/update_dialog_builder.dart';
+import 'package:link4launches/features/update/view/dialog_contents/prerelease_dialog_content.dart';
+import 'package:link4launches/features/update/view/dialog_contents/update_dialog_content.dart';
 
 /// Class used to update the app to the latest version. It works by looking for a new release in the ``GitHub`` repository
 /// (using a GitHub API) and then downloads the new version in the ``Download`` folder, after the user gave the consent (with a [CustomDialog]).

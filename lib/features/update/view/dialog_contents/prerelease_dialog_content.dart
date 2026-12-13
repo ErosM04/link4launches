@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/updater/custom_dialog.dart';
-import 'package:link4launches/view/updater/dialog_builders/prerelease_dialog_builder.dart';
-import 'package:link4launches/view/updater/dialog_contents/update_dialog_content.dart';
+import 'package:link4launches/features/update/view/custom_dialog.dart';
+import 'package:link4launches/features/update/view/dialog_builders/prerelease_dialog_builder.dart';
+import 'package:link4launches/features/update/view/dialog_contents/update_dialog_content.dart';
 
 /// Overrides [UpdateDialogContent] to create a content to display inside a ``[PrereleaseDialogBuilder]``.
 ///

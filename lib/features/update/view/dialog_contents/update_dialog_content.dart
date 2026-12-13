@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:link4launches/view/updater/custom_dialog.dart';
-import 'package:link4launches/view/updater/dialog_builders/update_dialog_builder.dart';
-import 'package:link4launches/view/updater/dialog_contents/dialog_content.dart';
+import 'package:link4launches/features/update/view/custom_dialog.dart';
+import 'package:link4launches/features/update/view/dialog_builders/update_dialog_builder.dart';
+import 'package:link4launches/features/update/view/dialog_contents/dialog_content.dart';
 
 /// Overrides [DialogContent] to create a content to display inside an ``[UpdateDialogBuilder]``.
 ///
