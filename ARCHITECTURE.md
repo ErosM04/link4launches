@@ -207,6 +207,8 @@ Only files inside `lib/` are listed.
   release API URL, APK download URL, release page URL and APK file name.
 - `lib/features/update/domain/entities/update_info.dart` - Release entity
   (version, notes, draft/prerelease flags, download and release URLs).
+- `lib/features/update/domain/entities/app_version.dart` - Semantic version with
+  `==`, `<`, `>`, `<=`, `>=` and ordered major → minor → patch comparison.
 - `lib/features/update/domain/repositories/update_repository.dart` - Contract
   for checking, downloading, installing and clearing updates.
 - `lib/features/update/domain/usecases/check_for_update.dart` - Compares the
@@ -263,17 +265,24 @@ Only files inside `lib/` are listed.
 
 The page is reachable from the home appbar. It is currently a static demo: it
 reads the bundled `tempNews` JSON, renders cards and opens article links. There
-is no news API call, no BLoC and no refresh yet. It is kept separate so a future
-news feature can follow the same data/domain/presentation structure as launches.
+is no news API call, no BLoC and no refresh yet. News images already use
+`InteractiveImage`, which wraps `CachedNetworkImage`, so they are cached on disk
+and reused across page visits. It is kept separate so a future news feature can
+follow the same data/domain/presentation structure as launches.
 
 ### Update
 
 On every startup, `initDependencies()` runs `ClearPendingUpdate`, which deletes
 `link4launches_update.apk` from the app support directory if a previous run left
-it behind. After `HomePage.initState` and the first frame, the page adds
-`UpdateCheckRequested` to `UpdateBloc`. The bloc asks `CheckForUpdate` to query
-the GitHub releases API; drafts are ignored and a release is offered only when
-`tag_name` differs from `UpdateConstants.currentVersion`.
+it behind. The app root then schedules a single `UpdateCheckRequested` after the
+first frame; `HomePage` only listens to the resulting state and never triggers
+another check when it is rebuilt. `UpdateBloc` also ignores duplicate
+`UpdateCheckRequested` events.
+
+`CheckForUpdate` queries the GitHub releases API and parses both versions with
+`AppVersion`. Drafts are ignored, and an update is offered only when
+**local version < remote version**, comparing major, then minor, then patch.
+Equal or older remote versions are ignored.
 
 When an update exists, the normal/prerelease dialog shows the version and the
 raw release notes. On consent, `DownloadUpdate` uses Dio to stream the APK into
@@ -299,8 +308,9 @@ All update text, like the rest of the app, comes from
 ## Known Problems
 
 1. **App version is still hard-coded.** `UpdateConstants.currentVersion` must be
-   updated for every release; `pubspec.yaml` is not read. The check only tests
-   inequality, so it does not order semantic versions.
+   updated for every release; `pubspec.yaml` is not read.
+2. **Prerelease suffixes are ignored by `AppVersion`.** `1.2.3-beta` compares
+   equal to `1.2.3`; the prerelease flag from GitHub still changes the dialog.
 2. **Update download is not verified.** No checksum or signature check is
    performed before opening the APK.
 3. **GitHub API is unauthenticated.** The free 60 requests/hour limit applies and
@@ -338,33 +348,35 @@ All update text, like the rest of the app, comes from
 ## Possible Fixes
 
 1. **Read the version from `package_info_plus`** instead of a hard-coded string,
-   and compare semantic versions with `pub_semver`.
+   and feed it into `AppVersion`.
 2. **Verify the APK** with the release asset SHA-256 before opening it.
-3. **Use conditional GitHub requests** (`If-None-Match`/ETag) and optionally an
+3. **Add prerelease precedence** to `AppVersion` if prerelease builds must be
+   ordered below their stable counterpart.
+4. **Use conditional GitHub requests** (`If-None-Match`/ETag) and optionally an
    authenticated token to avoid rate limiting.
-4. **Render release notes** with a Markdown widget or a small section/parser.
-5. **Add download cancellation** with Dio `CancelToken` and optionally resume
+5. **Render release notes** with a Markdown widget or a small section/parser.
+6. **Add download cancellation** with Dio `CancelToken` and optionally resume
    support.
-6. **Add an Android integration test** for the install intent, or verify the
+7. **Add an Android integration test** for the install intent, or verify the
    `open_filex` flow on a physical device for each release.
-7. **Delete the APK after the install intent is launched** (and on app resume)
+8. **Delete the APK after the install intent is launched** (and on app resume)
    instead of waiting for the next startup.
-8. **Add locale-aware resources** (e.g. `strings_it.xml`) or migrate the XML
+9. **Add locale-aware resources** (e.g. `strings_it.xml`) or migrate the XML
    loader to Flutter `gen_l10n` while keeping the same `tr()` API.
-9. **Implement the news feature** with `SpaceflightNewsAPI` data source, model,
-   repository, use case and `NewsBloc` (loading/loaded/error/refresh).
-10. **Fetch launch details on demand** in `LaunchInfoPage` through a
+10. **Implement the news feature** with `SpaceflightNewsAPI` data source, model,
+    repository, use case and `NewsBloc` (loading/loaded/error/refresh).
+11. **Fetch launch details on demand** in `LaunchInfoPage` through a
     `LaunchDetailsBloc`, with loading placeholders and a request-budget check.
-11. **Version the cache** (`{"schema": 1, "launches": [...], "rockets": {...}}`)
+12. **Version the cache** (`{"schema": 1, "launches": [...], "rockets": {...}}`)
     and migrate or discard incompatible files.
-12. **Use `DateTime.parse`/`intl`** for date and time formatting, with the device
+13. **Use `DateTime.parse`/`intl`** for date and time formatting, with the device
     time zone and locale.
-13. **Centralize status metadata** (abbreviation, description, color) in one map
+14. **Centralize status metadata** (abbreviation, description, color) in one map
     and add a fallback style.
-14. **Add an offline/cached-data banner** driven by a repository result flag.
-15. **Continue after non-429 rocket failures**, collect warnings and still show
+15. **Add an offline/cached-data banner** driven by a repository result flag.
+16. **Continue after non-429 rocket failures**, collect warnings and still show
     the launches that could be built.
-16. **Add semantic labels and run an accessibility audit.**
+17. **Add semantic labels and run an accessibility audit.**
 
 ## Refactoring Notes
 
@@ -378,11 +390,17 @@ All update text, like the rest of the app, comes from
   APK into the app support directory and `open_filex` launches the installer.
 - All user-facing strings moved to `assets/strings/strings.xml`; they are loaded
   at startup and accessed through `tr()` / `trf()`.
+- The update check is scheduled once by the app root after the first frame;
+  `HomePage` only presents update state and no longer starts the check.
+- `AppVersion` orders versions by major, minor and patch, and the update is
+  offered only when the local version is lower than the remote one.
+- News images were already cached: `InteractiveImage` wraps
+  `CachedNetworkImage`.
 - Minor compatibility fixes were required for the current toolchain: Flutter
   `CardThemeData`/`DialogThemeData` and the `material_ui` package imports.
 - Fixed while moving the widgets: the agency box displayed the administrator
   twice when no logo was available, and the rocket box used the agency
   description instead of the rocket description.
 - Tests live under `test/` and cover date formatting, string XML loading, model
-  mapping, request budget/cache reuse, launches BLoC transitions and the update
-  check/download/install/retry/cancel state machine.
+  mapping, request budget/cache reuse, launches BLoC transitions, `AppVersion`
+  ordering and the update check/download/install/retry/cancel state machine.

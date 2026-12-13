@@ -29,6 +29,7 @@ class _FakeUpdateRepository implements UpdateRepository {
 
   bool cleared = false;
   int installCalls = 0;
+  int releaseCalls = 0;
 
   _FakeUpdateRepository({
     this.releaseVersion = '2.0.0',
@@ -38,14 +39,17 @@ class _FakeUpdateRepository implements UpdateRepository {
   });
 
   @override
-  Future<UpdateInfo> getLatestRelease() async => UpdateInfo(
-        version: releaseVersion,
-        changes: 'notes',
-        isDraft: isDraft,
-        isPrerelease: false,
-        apkUrl: UpdateConstants.apkDownloadUrl,
-        releasePageUrl: UpdateConstants.releasePageUrl,
-      );
+  Future<UpdateInfo> getLatestRelease() async {
+    releaseCalls++;
+    return UpdateInfo(
+      version: releaseVersion,
+      changes: 'notes',
+      isDraft: isDraft,
+      isPrerelease: false,
+      apkUrl: UpdateConstants.apkDownloadUrl,
+      releasePageUrl: UpdateConstants.releasePageUrl,
+    );
+  }
 
   @override
   Future<String> downloadUpdate(
@@ -111,6 +115,29 @@ void main() {
       const UpdateState(),
     ],
   );
+
+  blocTest<UpdateBloc, UpdateState>(
+    'stays idle when the remote version is older',
+    build: () => _buildBloc(_FakeUpdateRepository(releaseVersion: '1.0.0')),
+    act: (bloc) => bloc.add(const UpdateCheckRequested()),
+    expect: () => [
+      const UpdateState(status: UpdateStatus.checking),
+      const UpdateState(),
+    ],
+  );
+
+  test('checks only once per app process', () async {
+    final repository = _FakeUpdateRepository();
+    final bloc = _buildBloc(repository);
+
+    bloc
+      ..add(const UpdateCheckRequested())
+      ..add(const UpdateCheckRequested());
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(repository.releaseCalls, 1);
+    await bloc.close();
+  });
 
   blocTest<UpdateBloc, UpdateState>(
     'downloads with progress, installs and returns to idle',

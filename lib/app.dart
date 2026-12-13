@@ -19,12 +19,41 @@ class Link4Launches extends StatelessWidget {
           ),
           BlocProvider(create: (_) => serviceLocator<UpdateBloc>()),
         ],
-        child: MaterialApp(
-          title: tr('app_name'),
-          theme: l4lLightTheme,
-          darkTheme: l4lDarkTheme,
-          home: const HomePage(),
-          debugShowCheckedModeBanner: false,
+        child: _StartupUpdateCheck(
+          child: MaterialApp(
+            title: tr('app_name'),
+            theme: l4lLightTheme,
+            darkTheme: l4lDarkTheme,
+            home: const HomePage(),
+            debugShowCheckedModeBanner: false,
+          ),
         ),
       );
+}
+
+/// Triggers the update check once per app process, after the first frame.
+class _StartupUpdateCheck extends StatefulWidget {
+  final Widget child;
+
+  const _StartupUpdateCheck({required this.child});
+
+  @override
+  State<_StartupUpdateCheck> createState() => _StartupUpdateCheckState();
+}
+
+class _StartupUpdateCheckState extends State<_StartupUpdateCheck> {
+  bool _requested = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _requested) return;
+      _requested = true;
+      context.read<UpdateBloc>().add(const UpdateCheckRequested());
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

@@ -44,13 +44,6 @@ class _HomePageState extends State<HomePage> {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
-
-    // Runs after initState and after the first frame, when Navigator and
-    // ScaffoldMessenger are ready.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      context.read<UpdateBloc>().add(const UpdateCheckRequested());
-    });
   }
 
   void _goToLaunchInfo(Launch launch) => Navigator.of(context).push(

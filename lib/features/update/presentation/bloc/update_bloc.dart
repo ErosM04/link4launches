@@ -18,6 +18,8 @@ class UpdateBloc extends Bloc<UpdateEvent, UpdateState> {
   final ClearPendingUpdate _clearPendingUpdate;
   final StringResources _strings;
 
+  bool _hasChecked = false;
+
   UpdateBloc(
     this._checkForUpdate,
     this._downloadUpdate,
@@ -36,11 +38,13 @@ class UpdateBloc extends Bloc<UpdateEvent, UpdateState> {
     UpdateCheckRequested event,
     Emitter<UpdateState> emit,
   ) async {
+    if (_hasChecked) return;
     if (state.status == UpdateStatus.checking ||
         state.status == UpdateStatus.downloading ||
         state.status == UpdateStatus.installing) {
       return;
     }
+    _hasChecked = true;
     emit(const UpdateState(status: UpdateStatus.checking));
     await _check(emit);
   }
