@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:link4launches/features/update/view/custom_dialog.dart';
 import 'package:link4launches/features/update/view/dialog_builders/dialog_builder.dart';
 import 'package:link4launches/features/update/view/dialog_contents/update_dialog_content.dart';

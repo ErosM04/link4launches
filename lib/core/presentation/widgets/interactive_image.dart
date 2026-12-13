@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:link4launches/core/presentation/widgets/shimmer_effect.dart';
 
 /// Image that can be zoomed in with pinch that comes with animated automatic reverse (after being zoomed goes back to original

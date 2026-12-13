@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:link4launches/features/launches/presentation/widgets/launch_status.dart';
 import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
 import 'package:link4launches/features/launches/presentation/widgets/data_box.dart';

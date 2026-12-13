@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 
 /// Creates a customizable [Widget] that represent the launch state showed in the launch page ('TBD', 'GO', 'TBC', ...).

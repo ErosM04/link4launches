@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Dark theme for Link4Launches app
 ThemeData l4lDarkTheme = ThemeData(
   brightness: Brightness.dark,
   colorScheme: const ColorScheme.dark(
-    background: Color.fromARGB(255, 27, 28, 29),
+    surface: Color.fromARGB(255, 27, 28, 29),
     primary: Color.fromARGB(255, 3, 101, 140),
     onPrimary: Colors.white,
     secondary: Color.fromARGB(255, 57, 58, 59),
@@ -12,7 +12,7 @@ ThemeData l4lDarkTheme = ThemeData(
     tertiary: Color.fromARGB(255, 151, 151, 151),
   ),
   appBarTheme: const AppBarTheme(
-    color: Color.fromARGB(255, 3, 101, 140),
+    backgroundColor: Color.fromARGB(255, 3, 101, 140),
     elevation: 0,
     iconTheme: IconThemeData(color: Colors.white),
   ),
@@ -32,9 +32,9 @@ ThemeData l4lDarkTheme = ThemeData(
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ButtonStyle(
-      backgroundColor: MaterialStateProperty.all<Color>(
+      backgroundColor: WidgetStateProperty.all<Color>(
           const Color.fromARGB(255, 4, 117, 162)),
-      foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
+      foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
     ),
   ),
   dividerTheme:
@@ -47,7 +47,7 @@ ThemeData l4lDarkTheme = ThemeData(
 ThemeData l4lLightTheme = ThemeData(
   brightness: Brightness.light,
   colorScheme: const ColorScheme.light(
-    background: Color.fromRGBO(238, 238, 238, 1),
+    surface: Color.fromRGBO(238, 238, 238, 1),
     primary: Color.fromARGB(255, 4, 117, 162),
     onPrimary: Colors.white,
     secondary: Colors.white,
@@ -55,7 +55,7 @@ ThemeData l4lLightTheme = ThemeData(
     tertiary: Color.fromARGB(255, 151, 151, 151),
   ),
   appBarTheme: const AppBarTheme(
-    color: Color.fromARGB(255, 3, 101, 140),
+    backgroundColor: Color.fromARGB(255, 3, 101, 140),
     elevation: 0,
     titleTextStyle: TextStyle(
       color: Colors.white,
@@ -79,9 +79,9 @@ ThemeData l4lLightTheme = ThemeData(
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ButtonStyle(
-      backgroundColor: MaterialStateProperty.all<Color>(
+      backgroundColor: WidgetStateProperty.all<Color>(
           const Color.fromARGB(255, 4, 117, 162)),
-      foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
+      foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
     ),
   ),
   dividerTheme:

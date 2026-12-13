@@ -1,9 +1,9 @@
 // Local diagnostic template: remove or gate the counter outside profiling builds.
-import 'package:bloc/bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ProfileSelector<B extends StateStreamable<S>, S, T> extends StatefulWidget {
+class ProfileSelector<B extends StateStreamable<S>, S, T>
+    extends StatefulWidget {
   const ProfileSelector({
     required this.selector,
     required this.builder,
@@ -14,7 +14,8 @@ class ProfileSelector<B extends StateStreamable<S>, S, T> extends StatefulWidget
   final Widget Function(BuildContext context, T value, int rebuilds) builder;
 
   @override
-  State<ProfileSelector<B, S, T>> createState() => _ProfileSelectorState<B, S, T>();
+  State<ProfileSelector<B, S, T>> createState() =>
+      _ProfileSelectorState<B, S, T>();
 }
 
 class _ProfileSelectorState<B extends StateStreamable<S>, S, T>

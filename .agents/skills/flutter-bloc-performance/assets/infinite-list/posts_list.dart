@@ -1,5 +1,5 @@
 // Template: adapt loading/error visuals and route ownership to the host app.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'post_bloc.dart';
@@ -43,7 +43,8 @@ class _PostsListState extends State<PostsList> {
           itemCount: state.posts.length + (state.loading ? 1 : 0),
           itemBuilder: (context, index) {
             if (index == state.posts.length) {
-              return const Center(child: Padding(
+              return const Center(
+                  child: Padding(
                 padding: EdgeInsets.all(16),
                 child: CircularProgressIndicator(),
               ));

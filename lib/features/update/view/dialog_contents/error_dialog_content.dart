@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:link4launches/features/update/view/dialog_contents/dialog_content.dart';
 
 /// Overrides [DialogContent] to create a content to display inside an ``[ErrorDialogContent]``.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:link4launches/features/launches/presentation/widgets/small_launch_status.dart';
 
 /// [StatelessWidget] used to create the tile of a single launch in the home page.

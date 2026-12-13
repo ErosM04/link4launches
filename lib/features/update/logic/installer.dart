@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:link4launches/features/update/logic/updater.dart';
 import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 import 'package:link4launches/features/update/view/custom_dialog.dart';
