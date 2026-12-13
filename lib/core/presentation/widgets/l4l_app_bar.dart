@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:link4launches/core/localization/string_resources.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Custom class used to create a customized [SliverAppBar].
 class L4LAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// The title of the appbar.
-  final String title;
+  final String? title;
 
   /// The list of buttons of the appbar, usually [IconButton] widgets.
   final List<Widget> actions;
@@ -24,7 +25,7 @@ class L4LAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   const L4LAppBar({
     super.key,
-    this.title = 'Link4Launches',
+    this.title,
     this.actions = const [],
     this.showPopupMenu = true,
     this.iconsListPopUp = const [
@@ -32,11 +33,7 @@ class L4LAppBar extends StatelessWidget implements PreferredSizeWidget {
       Icons.link,
       Icons.code,
     ],
-    this.titlesListPopUp = const [
-      'Api',
-      'L4U',
-      'Git',
-    ],
+    this.titlesListPopUp = const [],
     this.linksListPopUp = const [
       'https://thespacedevs.com/llapi',
       'https://www.youtube.com/@link4universe',
@@ -47,7 +44,7 @@ class L4LAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) => SliverAppBar(
         title: Text(
-          title,
+          title ?? tr('app_name'),
           style: const TextStyle(fontWeight: FontWeight.w500),
         ),
         actions: _buildActions(),
@@ -70,10 +67,15 @@ class L4LAppBar extends StatelessWidget implements PreferredSizeWidget {
         )
       : List<Widget>.from(actions);
 
+  /// Popup labels, defaulting to the localized app links.
+  List<String> get _popupTitles => titlesListPopUp.isNotEmpty
+      ? titlesListPopUp
+      : [tr('appbar_api'), tr('appbar_l4u'), tr('appbar_git')];
+
   /// Creates the pop-up menu button.
   PopupMenuButton _getPopUpMenuButton() => PopupMenuButton(
         itemBuilder: (context) => List<PopupMenuItem>.generate(
-            titlesListPopUp.length, (index) => _getPopUpMenuTile(index)),
+            _popupTitles.length, (index) => _getPopUpMenuTile(index)),
         offset: const Offset(0, 60),
         elevation: 5,
         shape: const RoundedRectangleBorder(
@@ -91,7 +93,7 @@ class L4LAppBar extends StatelessWidget implements PreferredSizeWidget {
               color: _isLightMode() ? Colors.black : null,
             ),
             const SizedBox(width: 10),
-            Text(titlesListPopUp[index]),
+            Text(_popupTitles[index]),
           ],
         ),
       );

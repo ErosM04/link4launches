@@ -7,8 +7,10 @@ import 'package:link4launches/features/launches/data/datasources/launch_remote_d
 import 'package:link4launches/features/launches/data/models/launch_model.dart';
 import 'package:link4launches/features/launches/data/repositories/launch_repository_impl.dart';
 
+import '../../../helpers/test_strings.dart';
+
 class _FakeRemote extends LaunchRemoteDataSource {
-  _FakeRemote(this.launches) : super(HttpClient());
+  _FakeRemote(this.launches) : super(HttpClient(), testStrings);
 
   final List<Map<String, dynamic>> launches;
   final List<String> configurationCalls = [];
@@ -106,7 +108,7 @@ void main() {
       _launchJson('B', 'r1'),
     ]);
     final local = _FakeLocal();
-    final repository = LaunchRepositoryImpl(remote, local);
+    final repository = LaunchRepositoryImpl(remote, local, testStrings);
 
     final feed = await repository.getUpcomingLaunches(limit: 2);
 
@@ -121,7 +123,7 @@ void main() {
     final remote = _FakeRemote([
       for (var i = 0; i < 20; i++) _launchJson('L$i', 'r$i'),
     ]);
-    final repository = LaunchRepositoryImpl(remote, _FakeLocal());
+    final repository = LaunchRepositoryImpl(remote, _FakeLocal(), testStrings);
 
     final feed = await repository.getUpcomingLaunches(limit: 20);
 
@@ -134,7 +136,7 @@ void main() {
       for (var i = 0; i < 20; i++) _launchJson('L$i', 'r$i'),
     ]);
     final local = _FakeLocal();
-    final repository = LaunchRepositoryImpl(remote, local);
+    final repository = LaunchRepositoryImpl(remote, local, testStrings);
     await repository.getUpcomingLaunches(limit: 20);
     remote.configurationCalls.clear();
 
@@ -156,11 +158,12 @@ void main() {
   test('falls back to cached launches when the main request fails', () async {
     final remote = _FakeRemote([_launchJson('A', 'r1')]);
     final local = _FakeLocal();
-    final repository = LaunchRepositoryImpl(remote, local);
+    final repository = LaunchRepositoryImpl(remote, local, testStrings);
     await repository.getUpcomingLaunches(limit: 1);
 
     final failingRemote = _FailingRemote();
-    final fallbackRepository = LaunchRepositoryImpl(failingRemote, local);
+    final fallbackRepository =
+        LaunchRepositoryImpl(failingRemote, local, testStrings);
     final feed = await fallbackRepository.getUpcomingLaunches(limit: 1);
 
     expect(feed.launches, hasLength(1));
@@ -169,7 +172,7 @@ void main() {
 }
 
 class _FailingRemote extends LaunchRemoteDataSource {
-  _FailingRemote() : super(HttpClient());
+  _FailingRemote() : super(HttpClient(), testStrings);
 
   @override
   Future<List<Map<String, dynamic>>> getUpcomingLaunches({

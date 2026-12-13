@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:link4launches/core/localization/string_resources.dart';
 import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -11,7 +12,7 @@ class ShimmerEffect extends StatelessWidget {
   Widget build(BuildContext context) => GestureDetector(
         // Easteregg
         onTap: (() => ScaffoldMessenger.of(context).showSnackBar(
-            const CustomSnackBar(message: 'Chill out dude', fontSize: 18)
+            CustomSnackBar(message: tr('shimmer_easter_egg'), fontSize: 18)
                 .build())),
         child: AspectRatio(
           aspectRatio: 16 / 9,

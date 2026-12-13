@@ -28,14 +28,13 @@ dependencies:
   change_app_package_name:
   font_awesome_flutter:
   open_filex:
-  file_picker:
   flutter_bloc:
   dio:
   path_provider:
-  flutter_file_downloader: ^2.1.1
   get_it:
   material_ui:
   bloc:
+  xml: ^7.0.1
 
 dev_dependencies:
   flutter_test:
@@ -62,3 +61,4 @@ flutter:
     - 'assets/dialog/upgrade.png'
     - 'assets/dialog/error.png'
     - 'assets/dialog/alert.png'
+    - 'assets/strings/strings.xml'

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/localization/string_resources.dart';
 import '../../domain/entities/launch.dart';
 import '../../domain/usecases/get_launches.dart';
 
@@ -10,8 +11,10 @@ part 'launches_state.dart';
 
 class LaunchesBloc extends Bloc<LaunchesEvent, LaunchesState> {
   final GetLaunches _getLaunches;
+  final StringResources _strings;
 
-  LaunchesBloc(this._getLaunches) : super(const LaunchesState()) {
+  LaunchesBloc(this._getLaunches, this._strings)
+      : super(const LaunchesState()) {
     on<LaunchesLoadRequested>(_onLoadRequested);
     on<LaunchesRefreshRequested>(_onRefreshRequested);
     on<LaunchesTbdToggled>(_onTbdToggled);
@@ -57,7 +60,7 @@ class LaunchesBloc extends Bloc<LaunchesEvent, LaunchesState> {
     } catch (_) {
       emit(state.copyWith(
         status: LaunchesStatus.failure,
-        messages: const ['An unexpected error occurred'],
+        messages: [_strings.get('error_unexpected')],
       ));
     }
   }

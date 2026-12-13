@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:link4launches/core/localization/string_resources.dart';
 import 'package:link4launches/features/launches/presentation/widgets/launch_status.dart';
 import 'package:link4launches/core/presentation/widgets/interactive_image.dart';
 import 'package:link4launches/features/launches/presentation/widgets/data_box.dart';
@@ -46,15 +47,15 @@ class LaunchDataBox extends DataBox {
         width: 100,
         child: TextButton(
             onPressed: () => launcher.launchUrl(Uri.parse(link)),
-            child: const Row(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.map_outlined),
+                const Icon(Icons.map_outlined),
                 Padding(
-                  padding: EdgeInsets.fromLTRB(3.0, 0, 0, 0),
+                  padding: const EdgeInsets.fromLTRB(3.0, 0, 0, 0),
                   child: Text(
-                    'Pad',
-                    style: TextStyle(fontSize: 18),
+                    tr('pad_button'),
+                    style: const TextStyle(fontSize: 18),
                   ),
                 ),
               ],

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App and appbar -->
+    <string name="app_name">Link4Launches</string>
+    <string name="appbar_api">Api</string>
+    <string name="appbar_l4u">L4U</string>
+    <string name="appbar_git">Git</string>
+
+    <!-- Home page -->
+    <string name="tbd_filter">TBD</string>
+    <string name="unavailable_launches">Unable to load launches</string>
+    <string name="retry">Retry</string>
+
+    <!-- Launch status descriptions -->
+    <string name="status_go_description">Ready to Go for Launch</string>
+    <string name="status_tbc_description">To Be Confirmed - Awaiting official confirmation</string>
+    <string name="status_tbd_description">To Be Defined</string>
+    <string name="status_success_description">Launch Successful</string>
+    <string name="status_failure_description">Launch Failed</string>
+    <string name="status_partial_failure_description">Either a Partial Failure or an exceptional event made it impossible to consider the mission a success</string>
+    <string name="status_in_flight_description">Rocket actually In Flight</string>
+    <string name="status_on_hold_description">The launch has been paused, but it can still happen within the launch window.</string>
+    <string name="status_undefined">Undefined</string>
+
+    <!-- Launch page -->
+    <string name="pad_button">Pad</string>
+    <string name="detail_height">Height</string>
+    <string name="detail_max_stages">Max Stages</string>
+    <string name="detail_liftoff_thrust">Liftoff Thrust</string>
+    <string name="detail_liftoff_mass">Liftoff Mass</string>
+    <string name="detail_mass_leo">Mass to LEO</string>
+    <string name="detail_mass_gto">Mass to GTO</string>
+    <string name="detail_successful_launches">Successf. Launches</string>
+    <string name="detail_failed_launches">Failed Launches</string>
+    <string name="detail_undefined">Undefined</string>
+    <string name="detail_not_available">---</string>
+    <string name="detail_format">{title}: {value}{unit}</string>
+    <string name="detail_height_description">The height of the rocket</string>
+    <string name="detail_max_stages_description">The maximum number of stages the rocket can have</string>
+    <string name="detail_liftoff_thrust_description">Thrust generated during the liftoff</string>
+    <string name="detail_liftoff_mass_description">Mass of the rocket during the liftoff</string>
+    <string name="detail_mass_leo_description">Payload mass that the rocket is able to carry into the Low Earth Orbit, from 200 up to 2,000 km</string>
+    <string name="detail_mass_gto_description">Payload mass that the rocket is able to carry into the Geostationary Transfer Orbit (35,786 km)</string>
+    <string name="detail_successful_launches_description">Total successful launches performed</string>
+    <string name="detail_failed_launches_description">Total failed launches</string>
+    <string name="detail_undefined_description">Undefined</string>
+    <string name="unit_meter">m</string>
+    <string name="unit_kilonewton">kN</string>
+    <string name="unit_tonne">t</string>
+    <string name="unit_kilogram">kg</string>
+
+    <!-- Easter egg -->
+    <string name="shimmer_easter_egg">Chill out dude</string>
+
+    <!-- Data layer messages -->
+    <string name="error_unable_load_launches">Unable to load new launches</string>
+    <string name="error_looking_for_launches">An error occurred while looking for new launches</string>
+    <string name="error_free_requests_exhausted">Error 429 : free request exhausted</string>
+    <string name="error_unexpected_api_response">Unexpected response from the launch API</string>
+    <string name="error_with_code">Error {code} : {detail}</string>
+    <string name="error_due_to">due to {reason}</string>
+    <string name="error_for_launch">{error} for {name}</string>
+    <string name="error_cannot_save_data">Cannot save launch data</string>
+    <string name="error_unexpected">An unexpected error occurred</string>
+    <string name="error_unknown">Unknown error</string>
+
+    <!-- Update -->
+    <string name="update_title">New version available</string>
+    <string name="update_prerelease_title">New prerelease version available</string>
+    <string name="update_message">Download version {version}?</string>
+    <string name="update_prerelease_warning">Pay attention as this is a prerelease version and may be unstable!</string>
+    <string name="update_changes_title">What's new</string>
+    <string name="update_more_info">More info at:</string>
+    <string name="update_release_link">link4launches</string>
+    <string name="update_later">Later</string>
+    <string name="update_download">Download</string>
+    <string name="update_downloading_title">Downloading update</string>
+    <string name="update_downloading_message">Downloading Link4Launches v{version}...</string>
+    <string name="update_installing">Installing update...</string>
+    <string name="update_progress_percent">{percent}%</string>
+    <string name="update_download_failed_title">Download failed</string>
+    <string name="update_install_failed_title">Installation failed</string>
+    <string name="update_check_failed_title">Update check failed</string>
+    <string name="update_download_failed_message">The update download failed: {error}</string>
+    <string name="update_install_failed_message">The update could not be installed: {error}</string>
+    <string name="update_check_failed">Unable to check for updates.</string>
+    <string name="update_check_failed_with_code">Unable to check for updates (error {code}).</string>
+    <string name="update_retry">Retry</string>
+    <string name="update_download_from_browser">Download from browser</string>
+    <string name="update_cancel">Cancel</string>
+    <string name="update_unknown_error">Unknown error</string>
+</resources>

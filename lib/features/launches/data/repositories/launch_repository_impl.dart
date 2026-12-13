@@ -1,4 +1,5 @@
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/localization/string_resources.dart';
 import '../../domain/entities/launch_feed.dart';
 import '../../domain/repositories/launch_repository.dart';
 import '../datasources/launch_local_data_source.dart';
@@ -10,8 +11,9 @@ class LaunchRepositoryImpl implements LaunchRepository {
 
   final LaunchRemoteDataSource _remote;
   final LaunchLocalDataSource _local;
+  final StringResources _strings;
 
-  const LaunchRepositoryImpl(this._remote, this._local);
+  const LaunchRepositoryImpl(this._remote, this._local, this._strings);
 
   @override
   Future<LaunchFeed> getUpcomingLaunches({required int limit}) async {
@@ -55,7 +57,10 @@ class LaunchRepositoryImpl implements LaunchRepository {
           if (error.statusCode == 429) {
             remainingRequests = 0;
           } else {
-            messages.add('${error.message} for ${launch.rocket.fullName}');
+            messages.add(_strings.format('error_for_launch', {
+              'error': error.message,
+              'name': launch.rocket.fullName,
+            }));
           }
           break;
         }
@@ -67,14 +72,14 @@ class LaunchRepositoryImpl implements LaunchRepository {
     }
 
     if (models.isEmpty) {
-      throw const ApiException('Unable to load new launches');
+      throw ApiException(_strings.get('error_unable_load_launches'));
     }
 
     try {
       await _local.writeRocketCache(rocketCache);
       await _local.writeCachedLaunches(models);
     } catch (_) {
-      messages.add('Cannot save launch data');
+      messages.add(_strings.get('error_cannot_save_data'));
     }
 
     return LaunchFeed(

@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:link4launches/core/localization/string_resources.dart';
 import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 
 /// Creates a customizable [Widget] that represent the launch state showed in the launch page ('TBD', 'GO', 'TBC', ...).
@@ -102,23 +103,23 @@ class LaunchState extends StatelessWidget {
   /// - ``String`` : the description of the state.
   String _getStatusDescription(String state) {
     if (state == 'GO') {
-      return 'Ready to Go for Launch';
+      return tr('status_go_description');
     } else if (state == 'TBC') {
-      return 'To Be Confirmed - Awaiting official confirmation';
+      return tr('status_tbc_description');
     } else if (state == 'TBD') {
-      return 'To Be Defined';
+      return tr('status_tbd_description');
     } else if (state == 'SUCC' || state == 'SUCCESS') {
-      return 'Launch Successful';
+      return tr('status_success_description');
     } else if (state == 'FAIL' || state == 'FAILED' || state == 'FAILURE') {
-      return 'Launch Failed';
+      return tr('status_failure_description');
     } else if (state == 'PTFL' || state == 'PARTIAL FAILURE') {
-      return 'Either a Partial Failure or an exceptional event made it impossible to consider the mission a success';
+      return tr('status_partial_failure_description');
     } else if (state == 'FLIG' || state == 'IN FLIGHT') {
-      return 'Rocket actually In Flight';
+      return tr('status_in_flight_description');
     } else if (state == 'HOLD' || state == 'ON HOLD') {
-      return 'The launch has been paused, but it can still happen within the launch window.';
+      return tr('status_on_hold_description');
     } else {
-      return 'Undefined';
+      return tr('status_undefined');
     }
   }
 

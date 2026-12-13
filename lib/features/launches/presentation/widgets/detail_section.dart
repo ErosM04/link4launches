@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:link4launches/core/localization/string_resources.dart';
 import 'package:link4launches/core/presentation/widgets/custom_snackbar.dart';
 
 /// Creates a small section containg details about a rocket condifuration.
@@ -61,17 +62,17 @@ class DetailSection extends StatelessWidget {
   Widget _buildDetail(int index, TextAlign alignment, BuildContext context) {
     String title = _getName(index);
     String value = _formatNumber(valuesList[index]);
-    String unit = _getUnit(title);
+    String unit = _getUnit(index);
 
     return Expanded(
         child: Padding(
       padding: const EdgeInsets.all(4.0),
       child: GestureDetector(
         onTap: (() => ScaffoldMessenger.of(context).showSnackBar(
-            CustomSnackBar(message: _getDescription(title), durationInSec: 4)
+            CustomSnackBar(message: _getDescription(index), durationInSec: 4)
                 .build())),
         child: Text(
-          '$title: $value$unit',
+          trf('detail_format', {'title': title, 'value': value, 'unit': unit}),
           textAlign: alignment,
           style: const TextStyle(fontSize: 13.5),
         ),
@@ -83,65 +84,68 @@ class DetailSection extends StatelessWidget {
   String _getName(int pos) {
     switch (pos) {
       case 0:
-        return 'Height';
+        return tr('detail_height');
       case 1:
-        return 'Max Stages';
+        return tr('detail_max_stages');
       case 2:
-        return 'Liftoff Thrust';
+        return tr('detail_liftoff_thrust');
       case 3:
-        return 'Liftoff Mass';
+        return tr('detail_liftoff_mass');
       case 4:
-        return 'Mass to LEO';
+        return tr('detail_mass_leo');
       case 5:
-        return 'Mass to GTO';
+        return tr('detail_mass_gto');
       case 6:
-        return 'Successf. Launches';
+        return tr('detail_successful_launches');
       case 7:
-        return 'Failed Launches';
+        return tr('detail_failed_launches');
       default:
-        return 'Undefined';
+        return tr('detail_undefined');
     }
   }
 
   /// Takes a number and if it's equal to ``-1`` returns a ``'---'`` otherwise returns the number as a [String].
-  String _formatNumber(int value) => (value == -1) ? '---' : value.toString();
+  String _formatNumber(int value) =>
+      (value == -1) ? tr('detail_not_available') : value.toString();
 
-  /// Takes a position in ``[valuesList]`` and returns the corresponding name of the detail.
-  String _getUnit(String str) {
-    if (str.contains('Height')) {
-      return 'm';
-    } else if (str.contains('Liftoff Thrust')) {
-      return 'kN';
-    } else if (str.contains('Liftoff Mass')) {
-      return 't';
-    } else if (str.contains('Mass to LEO') || str.contains('Mass to GTO')) {
-      return 'kg';
-    } else {
-      return '';
+  /// Returns the unit for the detail at [pos].
+  String _getUnit(int pos) {
+    switch (pos) {
+      case 0:
+        return tr('unit_meter');
+      case 2:
+        return tr('unit_kilonewton');
+      case 3:
+        return tr('unit_tonne');
+      case 4:
+      case 5:
+        return tr('unit_kilogram');
+      default:
+        return '';
     }
   }
 
-  /// Takes a position in ``[valuesList]`` and returns the corresponding name of the detail.
-  String _getDescription(String str) {
-    switch (str) {
-      case 'Height':
-        return 'The height of the rocket';
-      case 'Max Stages':
-        return 'The maximum number of stages the rocket can have';
-      case 'Liftoff Thrust':
-        return 'Thrust generated during the liftoff';
-      case 'Liftoff Mass':
-        return 'Mass of the rocket during the liftoff';
-      case 'Mass to LEO':
-        return 'Playload mass that the rocket is able to carry into the Low Earth Orbit, from 200 up to 2,000 km';
-      case 'Mass to GTO':
-        return 'Playload mass that the rocket is able to carry into the Geostationary Transfer Orbit (35,786 km)';
-      case 'Successf. Launches':
-        return 'Total successful launches performed';
-      case 'Failed Launches':
-        return 'Total failed launches';
+  /// Returns the description for the detail at [pos].
+  String _getDescription(int pos) {
+    switch (pos) {
+      case 0:
+        return tr('detail_height_description');
+      case 1:
+        return tr('detail_max_stages_description');
+      case 2:
+        return tr('detail_liftoff_thrust_description');
+      case 3:
+        return tr('detail_liftoff_mass_description');
+      case 4:
+        return tr('detail_mass_leo_description');
+      case 5:
+        return tr('detail_mass_gto_description');
+      case 6:
+        return tr('detail_successful_launches_description');
+      case 7:
+        return tr('detail_failed_launches_description');
       default:
-        return 'Undefined';
+        return tr('detail_undefined_description');
     }
   }
 }

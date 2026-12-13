@@ -3,6 +3,8 @@ import 'package:link4launches/features/launches/presentation/bloc/launches_bloc.
 import 'package:link4launches/init_dependencies.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   setUp(() async {
     await serviceLocator.reset();
     await initDependencies();

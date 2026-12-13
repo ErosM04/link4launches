@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/localization/string_resources.dart';
 import '../../../../core/network/http_client.dart';
 
 /// Talks to Launch Library 2 and the country code service.
@@ -13,8 +14,9 @@ class LaunchRemoteDataSource {
   static const String countryLink = 'https://restcountries.com/v3.1/alpha/';
 
   final HttpClient _client;
+  final StringResources _strings;
 
-  const LaunchRemoteDataSource(this._client);
+  const LaunchRemoteDataSource(this._client, this._strings);
 
   Future<List<Map<String, dynamic>>> getUpcomingLaunches({
     required int limit,
@@ -28,7 +30,7 @@ class LaunchRemoteDataSource {
     final results = decoded['results'];
 
     if (results is! List || results.isEmpty) {
-      throw const ApiException('Unable to load new launches');
+      throw ApiException(_strings.get('error_unable_load_launches'));
     }
 
     return results
@@ -64,8 +66,7 @@ class LaunchRemoteDataSource {
     try {
       response = await _client.get(uri);
     } catch (_) {
-      throw const ApiException(
-          'An error occurred while looking for new launches');
+      throw ApiException(_strings.get('error_looking_for_launches'));
     }
 
     if (response.statusCode != 200) {
@@ -79,7 +80,7 @@ class LaunchRemoteDataSource {
 
   String _errorMessage(http.Response response) {
     if (response.statusCode == 429) {
-      return 'Error 429 : free request exhausted';
+      return _strings.get('error_free_requests_exhausted');
     }
     final body = response.body
         .replaceAll('{', '')
@@ -88,9 +89,15 @@ class LaunchRemoteDataSource {
         .replaceAll('"', '')
         .trim();
     final reason = response.reasonPhrase ?? '';
-    final detail =
-        body.isNotEmpty ? body : (reason.isNotEmpty ? 'due to $reason' : '');
-    return 'Error ${response.statusCode} : $detail'.trim();
+    final detail = body.isNotEmpty
+        ? body
+        : (reason.isNotEmpty
+            ? _strings.format('error_due_to', {'reason': reason})
+            : '');
+    return _strings.format('error_with_code', {
+      'code': response.statusCode,
+      'detail': detail,
+    }).trim();
   }
 
   Map<String, dynamic> _decode(
@@ -103,7 +110,7 @@ class LaunchRemoteDataSource {
     }
     final decoded = json.decode(text);
     if (decoded is! Map) {
-      throw const ApiException('Unexpected response from the launch API');
+      throw ApiException(_strings.get('error_unexpected_api_response'));
     }
     return Map<String, dynamic>.from(decoded);
   }

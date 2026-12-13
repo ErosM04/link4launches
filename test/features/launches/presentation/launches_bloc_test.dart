@@ -9,6 +9,8 @@ import 'package:link4launches/features/launches/domain/repositories/launch_repos
 import 'package:link4launches/features/launches/domain/usecases/get_launches.dart';
 import 'package:link4launches/features/launches/presentation/bloc/launches_bloc.dart';
 
+import '../../../helpers/test_strings.dart';
+
 const _launch = Launch(
   name: 'Test launch',
   status: 'GO',
@@ -64,6 +66,7 @@ void main() {
           feed: LaunchFeed(launches: [_launch], messages: ['warning']),
         ),
       ),
+      testStrings,
     ),
     act: (bloc) => bloc.add(const LaunchesLoadRequested(limit: 1)),
     expect: () => [
@@ -82,6 +85,7 @@ void main() {
       GetLaunches(
         const _FakeRepository(error: ApiException('offline')),
       ),
+      testStrings,
     ),
     act: (bloc) => bloc.add(const LaunchesLoadRequested(limit: 1)),
     expect: () => [
@@ -99,6 +103,7 @@ void main() {
       GetLaunches(
         const _FakeRepository(feed: LaunchFeed(launches: [_launch])),
       ),
+      testStrings,
     ),
     seed: () => const LaunchesState(
       status: LaunchesStatus.loaded,
